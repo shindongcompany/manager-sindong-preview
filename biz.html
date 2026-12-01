@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="업종별 가게 마케팅 강의. 우리 업종은 손님이 어떻게 찾아오는지, 어디에 무엇을 어떻게 올려야 하는지 그림과 실제 사례로 정리했습니다.">
+<title>업종별 마케팅 강의 | 매니저신동</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/pages.css?v=20">
+<link rel="stylesheet" href="assets/home.css?v=70">
+</head>
+<!-- 업종별 마케팅 강의. 내용과 그림은 assets/biz.js, 실제 사례는 assets/cases.js 에서 가져옵니다. biz.html?k=food 처럼 엽니다. -->
+<body data-page="biz" class="h bzp">
+<script src="assets/site.js?v=33"></script>
+<script src="assets/cases.js?v=2"></script>
+<script src="assets/biz.js?v=4"></script>
+
+<main id="bizMain"></main>
+
+<script>
+(() => {
+  const ALL = window.SD_BIZ, CASES = window.SD_CASES, KIND = window.SD_KIND;
+  const k = new URLSearchParams(location.search).get('k');
+  const key = ALL[k] ? k : 'etc', b = ALL[key];
+  document.title = `${b.name} 마케팅 강의 | 매니저신동`;
+  const NUM = ['첫 번째', '두 번째', '세 번째', '네 번째', '다섯 번째'];
+  const yt = id => `https://i.ytimg.com/vi/${id}/oar1.jpg`;
+  const others = Object.entries(ALL).filter(([id]) => id !== key && id !== 'etc').map(([id, v]) => `<a href="biz.html?k=${id}">${v.name}</a>`).join('');
+
+  const ref = id => {
+    const c = CASES.find(x => x.id === id); if (!c) return '';
+    const img = c.img || yt(c.yt);
+    const rows = (c.r || []).slice(0, 3).map(([a, v]) => `<dt>${a}</dt><dd>${v}</dd>`).join('');
+    return `<a class="bz-ref" href="portfolio.html#${c.id}">
+      <img src="${img}" alt="${c.title} 실제 화면" loading="lazy" onload="if(this.naturalWidth<200&&!this.dataset.fb&&this.src.includes('oar1')){this.dataset.fb=1;this.src=this.src.replace('oar1','oar3')}">
+      <div><small>${KIND[c.k]} · ${c.who}</small><b>${c.title}</b>${rows ? `<dl>${rows}</dl>` : ''}</div></a>`;
+  };
+
+  document.getElementById('bizMain').innerHTML = `
+  <section class="bz-hero rvsec" aria-labelledby="bzT">
+    <div class="wrap">
+      <p class="bz-kind">${b.name} 마케팅 강의</p>
+      <h1 class="bz-title" id="bzT">${b.title}</h1>
+      <p>${b.lead}</p>
+      <h2 class="bz-path-title">손님은 이렇게 우리 가게까지 와요</h2>
+      <ol class="bz-path">${b.path.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join('')}</ol>
+    </div>
+  </section>
+
+  ${b.lessons.map((l, i) => `
+  <section class="bz-lesson rvsec" aria-label="${NUM[i]} 강의">
+    <div class="wrap">
+      <div class="bz-l-text">
+        <p class="bz-l-no">${NUM[i]}</p>
+        <h2>${l.h}</h2>
+        <p>${l.p}</p>
+        <ul class="bz-tips">${l.tips.map(t => `<li><svg><use href="#i-check"/></svg>${t}</li>`).join('')}</ul>
+      </div>
+      ${window.SD_bizVisual(l.v)}
+    </div>
+  </section>`).join('')}
+
+  <section class="bz-refs rvsec" aria-labelledby="bzR">
+    <div class="wrap">
+      <h2 id="bzR">신동컴퍼니가 실제로 한 일</h2>
+      ${b.refs.length
+        ? `<p>아래는 꾸민 그림이 아니라 실제 진행한 화면이에요.</p><div class="bz-ref-list">${b.refs.map(ref).join('')}</div>
+           <div class="h-center"><a class="h-more" href="portfolio.html">진행 사례 더 보기 <svg><use href="#i-right"/></svg></a></div>`
+        : `<p class="bz-ref-none">${b.refNote}</p>`}
+    </div>
+  </section>
+
+  <section class="bz-todo rvsec" aria-labelledby="bzD">
+    <div class="wrap">
+      <h2 id="bzD">오늘 바로 확인해 보세요</h2>
+      <ol>${b.todo.map(t => `<li>${t}</li>`).join('')}</ol>
+    </div>
+  </section>
+
+  <section class="bz-fin rvsec" aria-labelledby="bzF">
+    <div class="wrap">
+      <h2 id="bzF">직접 하기 벅차면<br>매니저신동이 대신 해 드려요</h2>
+      <ul class="bz-do">${b.do.map(t => `<li><svg><use href="#i-check"/></svg>${t}</li>`).join('')}</ul>
+      <p class="h-lead">${b.plus ? b.plus + ' ' : ''}모두 월 99,000원 베이직부터 들어가요.${b.note ? '<br>' + b.note : ''}</p>
+      <div class="h-btns bz-btns">
+        <a class="btn h-btn-blue" href="#consult" data-consult="${b.name}">${b.name} 상담하기</a>
+        <a class="btn h-btn-white" href="partnership.html">요금제 보기</a>
+      </div>
+      <nav class="bz-others" aria-label="다른 업종 강의 보기">${others}</nav>
+    </div>
+  </section>`;
+})();
+</script>
+</body>
+</html>

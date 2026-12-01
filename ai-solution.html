@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="플레이스 주소와 검색어를 넣으면 우리 가게가 지금 몇 번째에 나오는지, 무엇을 하면 좋은지 무료로 진단해 드립니다.">
+<title>무료 가게 진단 | 매니저신동</title>
+<link rel="canonical" href="https://manager.shindongweb.com/ai-solution.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="매니저신동">
+<meta property="og:title" content="무료 가게 진단 | 매니저신동">
+<meta property="og:description" content="플레이스 주소와 검색어를 넣으면 우리 가게가 지금 몇 번째에 나오는지, 무엇을 하면 좋은지 무료로 진단해 드립니다.">
+<meta property="og:url" content="https://manager.shindongweb.com/ai-solution.html">
+<meta property="og:image" content="https://manager.shindongweb.com/images/og-share.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/pages.css?v=21">
+<link rel="stylesheet" href="assets/home.css?v=70">
+</head>
+<body data-page="ai" class="h">
+<script src="assets/site.js?v=33"></script>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>우리 가게,<br>검색하면 몇 번째에 나올까요?</h1>
+      <p class="sec-lead">세 가지만 넣으면 지금 순위와 할 일을 알려 드려요.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:clamp(80px,10vw,140px)">
+    <div class="wrap">
+      <ol class="flow" id="flow">
+        <li class="on">가게 정보</li>
+        <li>진단</li>
+        <li>결과 보기</li>
+      </ol>
+
+      <!-- 1. 입력: 플레이스 주소, 상호명, 검색어 -->
+      <form class="panel" id="step1" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="fPlace">네이버 플레이스 주소<span class="hint">네이버 지도에서 가게를 열고 ‘공유’를 눌러 복사</span></label>
+            <input id="fPlace" inputmode="url" placeholder="예) naver.me/xxxxxx" aria-describedby="fPlaceErr">
+            <p class="field-error" id="fPlaceErr">플레이스 주소를 넣어 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="fName">상호명</label>
+            <input id="fName" placeholder="예) 온담 한우" autocomplete="organization" aria-describedby="fNameErr">
+            <p class="field-error" id="fNameErr">상호명을 적어 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="fKw">검색어<span class="hint">손님이 찾을 것 같은 말</span></label>
+            <input id="fKw" placeholder="예) 의정부 한우" aria-describedby="fKwErr">
+            <p class="field-error" id="fKwErr">‘지역 + 메뉴’처럼 적어 주세요. 예) 의정부 한우</p>
+          </div>
+          <div class="field full dx-notify">
+            <label for="fPhone">결과를 카카오톡으로 받기<span class="hint">고르기 · 다 되면 보내 드려요. 창을 닫아도 돼요</span></label>
+            <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-1234-5678" aria-describedby="fPhoneErr">
+            <p class="field-error" id="fPhoneErr">휴대폰 번호를 확인해 주세요.</p>
+            <label class="dx-agree" id="fAgreeRow" hidden><input type="checkbox" id="fAgree"> 진단 결과 안내와 매니저 상담 연락을 받을게요. <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리 안내</a></label>
+          </div>
+        </div>
+        <p class="field-error" id="fErr" role="alert" style="display:block" hidden></p>
+        <button class="btn btn-blue diag-submit" type="submit">무료 진단 시작</button>
+        <p class="diag-note">가입 없이 볼 수 있어요. 큰 검색어 순위는 1분 안에, 전체 결과는 2~3분 걸려요.</p>
+      </form>
+
+      <!-- 2. 진단 중 -->
+      <div class="panel scan" id="step2" hidden aria-live="polite">
+        <div class="scan-ring" aria-hidden="true"></div>
+        <h2 id="scanTitle">가게를 살펴보는 중이에요</h2>
+        <p id="scanText">순서를 기다리고 있어요</p>
+        <ol class="dx-steps" id="scanSteps"><li>가게 찾기</li><li>가게 정보</li><li>검색어 순위</li><li>서브 검색어</li></ol>
+        <div class="dx-peek" id="scanPeek" hidden></div>
+        <p class="diag-note" id="scanNote">이 창을 닫아도 돼요. 다시 들어오면 결과가 보여요.</p>
+      </div>
+
+      <!-- 3. 결과 -->
+      <div class="panel" id="step3" hidden>
+        <p class="dg-sample" id="rSample" hidden>시안 화면: 서버에 연결되지 않아 예시 결과를 보여 드려요.</p>
+        <div class="report-head">
+          <div><small id="rMeta"></small><h2 id="rName"></h2></div>
+          <p class="big-score" id="rRank"></p>
+        </div>
+        <p class="dx-kw" id="rKw"></p>
+        <div class="dx-vs" id="rVs"></div>
+
+        <h3 class="h3 dx-h">지금 하면 좋은 일</h3>
+        <ol class="issues dg-todo" id="rTips"></ol>
+
+        <h3 class="h3 dx-h">함께 노려 볼 서브 검색어</h3>
+        <p class="dx-lead">큰 검색어 하나보다, 순위가 나오는 작은 검색어부터 잡는 것이 빨라요.</p>
+        <div class="dx-table-wrap"><table class="dx-table"><thead><tr><th scope="col">검색어</th><th scope="col">우리 가게</th><th scope="col">경쟁 가게</th></tr></thead><tbody id="rSubs"></tbody></table></div>
+
+        <h3 class="h3 dx-h" id="rTopTitle"></h3>
+        <div class="dx-table-wrap"><table class="dx-table"><thead><tr><th scope="col">순위</th><th scope="col">가게</th><th scope="col">방문자 리뷰</th><th scope="col">블로그 리뷰</th></tr></thead><tbody id="rTop"></tbody></table></div>
+        <p class="dx-note" id="rNote"></p>
+
+        <div class="dx-cta">
+          <p><b>이 일들, 매니저신동이 대신해 드려요.</b>월 99,000원부터 전담 매니저가 맡아요.</p>
+          <a class="btn h-btn-blue" href="partnership.html">요금제 보기</a>
+        </div>
+        <p class="again"><button type="button" id="again">다른 가게 진단하기</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 class="sec-title">바로 쓰는 무료 도구</h2><p class="sec-lead">누구나 무료로 써볼 수 있어요.</p></div></div>
+      <div class="tools">
+        <a class="tool" href="https://shindongcompany.com/ai-solution" target="_blank" rel="noopener"><b>요즘 뜨는 검색어</b><span>네이버, 구글 연관 검색어를 한눈에</span></a>
+        <a class="tool" href="https://shindongcompany.com/ai-solution" target="_blank" rel="noopener"><b>플레이스·스토어 점검</b><span>지도와 쇼핑 검색에서 밀리는 이유</span></a>
+        <a class="tool" href="https://shindongcompany.com/ai-solution" target="_blank" rel="noopener"><b>브랜드 정밀 진단</b><span>우리 브랜드의 지금 위치와 해결책</span></a>
+        <a class="tool" href="https://shindongcompany.com/ai-solution" target="_blank" rel="noopener"><b>숏폼 첫 마디 만들기</b><span>영상 첫 3초에 쓸 멘트 추천</span></a>
+        <a class="tool" href="https://shindongcompany.com/ai-solution" target="_blank" rel="noopener"><b>숏폼 대본 만들기</b><span>검색어 3개로 영상 대본 완성</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="scr-center h-final" style="padding:clamp(88px,10vw,140px) 0 clamp(120px,12vw,160px)" aria-labelledby="finalTitle">
+    <div class="wrap">
+      <p class="h-final-brand"><span class="logo-mark" aria-hidden="true"></span>매니저신동</p>
+      <h2 class="h-title" id="finalTitle">진단에서 나온 일,<br>매니저에게 맡겨 보세요</h2>
+      <div class="h-btns">
+        <a class="btn h-btn-blue" href="partnership.html">요금제 보기</a>
+        <a class="btn h-btn-grey" href="join.html">회원가입</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const flow = [...$('flow').children];
+  const go = n => {
+    ['step1', 'step2', 'step3'].forEach((s, i) => { $(s).hidden = i !== n; });
+    flow.forEach((li, i) => { li.className = i < n ? 'done' : i === n ? 'on' : ''; });
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const n = v => v == null ? '-' : Number(v).toLocaleString('ko-KR');
+  const KEY = 'sd_diag';
+  const save = id => { try { id ? localStorage.setItem(KEY, id) : localStorage.removeItem(KEY); } catch {} };
+  const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+
+  /* 서버가 없을 때(시안 미리보기) 보여 주는 예시 결과. 실제 가게 자료가 아닙니다. */
+  const SAMPLE = input => ({ sample: true,
+    shop: { name: input.name, category: '육류,고기요리', address: '경기 의정부시 의정부동', visitor: 412, blog: 96, score: 4.5 },
+    main: { kw: input.keyword, rank: 14, total: 271, top: [['예시 가게 A', 1209, 4187], ['예시 가게 B', 2615, 659], ['예시 가게 C', 6486, 1579], ['예시 가게 D', 1831, 221], ['예시 가게 E', 968, 426]].map(([name, visitor, blog], i) => ({ rank: i + 1, name, visitor, blog })) },
+    subs: [{ kw: '의정부동 한우', rank: 4, total: 38 }, { kw: '의정부 회식', rank: 9, total: 165 }, { kw: '의정부 한우 단체 모임', rank: 11, total: 48 }, { kw: '의정부 맛집', rank: null, total: 3384 }, { kw: '의정부 가족 모임', rank: null, total: 212 }],
+    tips: [
+      { title: '지금 14번째예요. 위 5곳과의 차이를 줄여야 해요', body: '위 5곳은 방문자 리뷰 평균 2,622건, 블로그 리뷰 평균 1,414건이에요. 아래 항목에서 차이가 큰 것부터 채우면 됩니다.', service: '네이버 플레이스 최적화', plan: '베이직부터' },
+      { title: '블로그 리뷰가 위 가게들보다 1,318건 적어요', body: '체험단으로 검색어가 들어간 최근 후기를 매달 쌓으면 차이가 줄어요.', service: '무제한 블로그 체험단', plan: '베이직부터' },
+      { title: '‘의정부동 한우’에서는 4번째예요. 여기부터 올리기 쉬워요', body: '이미 더 위에 있는 검색어부터 다지면 결과가 빨리 보여요.', service: '무제한 블로그 체험단', plan: '베이직부터' },
+    ], limit: 100, checkedAt: new Date().toISOString() });
+
+  function render(r) {
+    const { shop, main } = r;
+    $('rSample').hidden = !r.sample;
+    $('rName').textContent = shop.name;
+    $('rMeta').textContent = [shop.category, shop.address].filter(Boolean).join(' · ');
+    $('rRank').innerHTML = main.rank ? `<span>${main.rank}</span><small>위</small>` : `<span class="is-out">${r.limit}위 밖</span>`;
+    $('rKw').innerHTML = `<b>‘${esc(main.kw)}’</b> 검색 결과 ${n(main.total)}곳 가운데`;
+    const top = main.top.filter(t => t.name !== shop.name);
+    const av = k => top.length ? Math.round(top.reduce((a, t) => a + (t[k] || 0), 0) / top.length) : 0;
+    const vs = (label, mine, their, unit) => { const w = their ? Math.max(4, Math.min(100, Math.round((mine || 0) / their * 100))) : 100;
+      return `<div><p>${label}</p><b>${n(mine)}<small>${unit}</small></b><div class="dx-bar"><i style="width:${w}%"></i></div><span>위 5곳 평균 ${n(their)}${unit}</span></div>`; };
+    $('rVs').innerHTML = vs('방문자 리뷰', shop.visitor, av('visitor'), '건') + vs('블로그 리뷰', shop.blog, av('blog'), '건') + `<div><p>별점</p><b>${shop.score ? shop.score : '-'}<small>점</small></b><span>방문자 리뷰 기준</span></div>`;
+    $('rTips').innerHTML = r.tips.map(t => `<li><b>${esc(t.title)}</b><span>${esc(t.body)}</span><p class="dg-todo-svc">매니저신동 <b>${esc(t.service)}</b> · ${esc(t.plan)}</p></li>`).join('');
+    $('rSubs').innerHTML = r.subs.map(x => `<tr><th scope="row">${esc(x.kw)}</th><td class="${x.rank ? 'is-in' : ''}">${x.rank ? x.rank + '위' : r.limit + '위 밖'}</td><td>${n(x.total)}곳</td></tr>`).join('') || '<tr><td colspan="3">추천할 서브 검색어를 찾지 못했어요.</td></tr>';
+    $('rTopTitle').textContent = `‘${main.kw}’ 위 5곳`;
+    $('rTop').innerHTML = main.top.map(t => `<tr class="${t.name === shop.name ? 'is-me' : ''}"><td>${t.rank}위</td><th scope="row">${esc(t.name)}</th><td>${n(t.visitor)}건</td><td>${n(t.blog)}건</td></tr>`).join('');
+    const d = new Date(r.checkedAt);
+    $('rNote').textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${d.getHours()}시 ${String(d.getMinutes()).padStart(2, '0')}분, 가게 위치에서 검색한 화면 기준이에요. 광고 칸은 뺀 순서예요.`;
+    go(2);
+    $('flow').scrollIntoView({ block: 'start' });
+  }
+
+  /* 진단이 끝날 때까지 5초마다 물어봅니다 */
+  let timer = null;
+  const watch = id => {
+    go(1);
+    const tick = async () => {
+      let j; try { const r = await fetch('/api/diagnosis/' + id); j = r.ok ? await r.json() : null; } catch { j = null; }
+      if (!j) { save(null); go(0); return; }
+      if (j.status === 'done') { save(null); render(j.result); return; }
+      if (j.status === 'fail') { save(null); go(0); $('fErr').hidden = false; $('fErr').textContent = j.error; return; }
+      $('scanTitle').textContent = `‘${j.input.name}’ 가게를 살펴보는 중이에요`;
+      $('scanText').textContent = j.ahead ? `앞에 ${j.ahead}곳이 있어요. 순서가 되면 바로 시작해요.` : j.stepText;
+      /* 먼저 보기: 큰 검색어 순위가 나오면 서브 검색어를 보는 동안 먼저 보여 줍니다 */
+      const pv = j.preview;
+      $('scanPeek').hidden = !pv;
+      if (pv) $('scanPeek').innerHTML = `<p>먼저 나온 결과</p><b>‘${esc(pv.main.kw)}’ ${pv.main.rank ? pv.main.rank + '위' : pv.limit + '위 밖'}</b><span>검색 결과 ${n(pv.main.total)}곳 가운데 · 방문자 리뷰 ${n(pv.shop.visitor)}건 · 블로그 리뷰 ${n(pv.shop.blog)}건</span>`;
+      $('scanNote').textContent = j.notify ? '다 되면 남기신 번호로 결과를 보내 드려요. 이 창을 닫아도 돼요.' : '이 창을 닫아도 돼요. 다시 들어오면 결과가 보여요.';
+      [...$('scanSteps').children].forEach((li, i) => { li.className = i + 1 < j.step ? 'done' : i + 1 === j.step ? 'on' : ''; });
+      timer = setTimeout(tick, 5000);
+    };
+    tick();
+  };
+
+  $('step1').addEventListener('submit', async e => {
+    e.preventDefault();
+    $('fErr').hidden = true;
+    const input = { place: $('fPlace').value.trim(), name: $('fName').value.trim(), keyword: $('fKw').value.trim(), phone: $('fPhone').value.trim(), agree: $('fAgree').checked };
+    let bad = null;
+    [['fPlace', input.place], ['fName', input.name], ['fKw', input.keyword]].forEach(([id, v]) => { const f = $(id).closest('.field'); f.classList.toggle('invalid', !v); if (!v && !bad) bad = $(id); });
+    const phoneBad = input.phone && !/^01\d{8,9}$/.test(input.phone.replace(/\D/g, ''));
+    $('fPhone').closest('.field').classList.toggle('invalid', !!phoneBad); if (phoneBad && !bad) bad = $('fPhone');
+    if (bad) { bad.focus(); return; }
+    if (input.phone && !input.agree) { $('fErr').hidden = false; $('fErr').textContent = '결과를 받으시려면 연락 동의에 체크해 주세요.'; $('fAgree').focus(); return; }
+    if (!input.phone) { delete input.phone; delete input.agree; }
+    let res; try { res = await fetch('/api/diagnosis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }); } catch { res = null; }
+    /* 서버가 없으면(시안 미리보기) 예시 결과 */
+    if (!res || res.status === 404 || res.status === 405 || !(res.headers.get('content-type') || '').includes('json')) { go(1); $('scanTitle').textContent = `‘${input.name}’ 가게를 살펴보는 중이에요`; setTimeout(() => render(SAMPLE(input)), 1800); return; }
+    const j = await res.json();
+    if (!res.ok) { $('fErr').hidden = false; $('fErr').textContent = j.error; return; }
+    save(j.id); watch(j.id);
+  });
+  $('again').addEventListener('click', () => { clearTimeout(timer); save(null); go(0); $('fPlace').focus(); });
+
+  $('fPhone').addEventListener('input', () => { $('fAgreeRow').hidden = !$('fPhone').value.trim(); });
+  /* 카카오톡으로 받은 결과 주소(?d=진단번호)로 들어오면 그 결과를 바로 엽니다 */
+  const fromLink = new URLSearchParams(location.search).get('d');
+  if (fromLink && /^[a-f0-9]{24}$/.test(fromLink)) watch(fromLink);
+  else if (saved()) watch(saved());
+})();
+</script>
+</body>
+</html>

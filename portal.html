@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>내 업체 | 매니저신동</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/pages.css?v=20">
+<link rel="stylesheet" href="assets/home.css?v=70">
+<link rel="stylesheet" href="assets/blog.css?v=10">
+</head>
+<body data-page="portal" class="h">
+<script src="assets/report-auto.js?v=2"></script>
+<script src="assets/plans.js?v=12"></script>
+<script src="assets/products.js?v=9"></script>
+<script src="assets/site.js?v=33"></script>
+
+<main>
+  <!-- 로그인 전 -->
+  <section class="login" id="login">
+    <span class="demo-flag">시안 화면</span>
+    <h1>내 업체</h1>
+    <p>결제한 사장님은 여기서 우리 가게 현황을 보고,<br>필요한 일을 바로 신청할 수 있어요.</p>
+    <div class="signup">
+      <button class="btn btn-kakao" data-login><svg><use href="#i-talk"/></svg>카카오로 시작하기</button>
+    </div>
+    <p class="login-note">처음이신가요? <a href="join.html" style="font-weight:700;border-bottom:1.5px solid">가입하기</a></p>
+  </section>
+
+  <!-- 로그인 후: 내 업체 대시보드 (예시 데이터) -->
+  <div class="app-main" id="report" hidden>
+
+    <!-- 화면은 네 쪽으로 나뉩니다: 홈 / 업무 요청 / 업무 보고 / 내 정보. 휴대폰에서는 아래 메뉴로 넘깁니다. -->
+    <section class="tab" data-tab="home" aria-label="홈">
+
+    <!-- 1. 인사와 빠른 메뉴 -->
+    <div class="hello">
+      <div>
+        <h1><span id="hShop">온담 한우</span> 사장님,<br>안녕하세요.</h1>
+        <div class="badges" id="hBadges"><span>베이직 · 월 99,000원</span><span>다음 결제 12월 3일</span><span>담당 매니저 배정됨</span></div>
+      </div>
+    </div>
+    <!-- 2. 내 업체 현황 -->
+    <h2 class="d-title">내 업체 현황</h2>
+    <div class="d-status" id="dStatus">
+      <div><span class="d-chip ok">이번 달 완료</span><h3>맞춤 컨텐츠 디자인</h3><b>5<small>/ 5장</small></b><p>배너 2장, 메뉴 사진 3장</p></div>
+      <div><span class="d-chip run">진행 중</span><h3>블로그 체험단</h3><b>9<small>건 후기</small></b><p>3차 모집 12월 예정</p></div>
+      <div><span class="d-chip ok">관리 중</span><h3>네이버 플레이스</h3><b>3<small>위</small></b><p>‘의정부 한우’ 검색 순위</p></div>
+      <div><span class="d-chip ok">관리 중</span><h3>당근</h3><b>128<small>명 단골</small></b><p>후기 31건 · 별점 4.9</p></div>
+      <div><span class="d-chip ok">관리 중</span><h3>인스타그램</h3><b>1,240<small>팔로워</small></b><p>지난달보다 62명 늘었어요</p></div>
+    </div>
+
+    <!-- 3. 내 상품: 요금제와 따로 맡긴 브랜드 블로그·스레드 (진행 상태 자리) -->
+    <h2 class="d-title" id="products" style="scroll-margin-top:110px">내 상품</h2>
+    <div class="my-prods" id="myProds"></div>
+
+      <a class="tab-go" href="#chat"><b>매니저에게 업무 요청하기</b><span>디자인, 체험단, 플레이스, 그 밖의 일 모두</span><svg><use href="#i-right"/></svg></a>
+      <a class="tab-go is-grey" href="#rp"><b>이번 달 업무 보고 보기</b><span>한 일과 달라진 숫자</span><svg><use href="#i-right"/></svg></a>
+    </section>
+
+    <!-- 업무 요청: 담당 매니저와 채팅 -->
+    <section class="tab" data-tab="chat" aria-labelledby="tabChat" hidden>
+    <h2 class="d-title" id="tabChat">업무 요청</h2>
+    <p class="d-lead">어떤 일이든 담당 매니저에게 채팅으로 말씀해 주세요.</p>
+    <div class="d-talk">
+      <section class="d-chat" aria-label="매니저와 채팅">
+        <header><span class="logo-mark" aria-hidden="true"></span><div><b>담당 매니저</b><span>평일에 답해 드려요</span></div></header>
+        <div class="d-chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="d-chat-kinds" role="group" aria-label="요청 종류">
+          <button type="button" class="on" data-kind="맞춤 컨텐츠 디자인" data-ph="예) 이번 주 신메뉴 배너 만들어 주세요">맞춤 컨텐츠 디자인</button>
+          <button type="button" data-kind="체험단" data-ph="예) 다음 달 체험단 10명 모집해 주세요">체험단</button>
+          <button type="button" data-kind="플레이스" data-ph="예) 영업시간이 바뀌었어요. 고쳐 주세요">플레이스</button>
+          <button type="button" data-kind="당근·인스타그램" data-ph="예) 당근에 단골 쿠폰 올려 주세요">당근·인스타그램</button>
+          <button type="button" data-kind="그 밖의 업무" data-ph="예) 연말 행사를 어떻게 알리면 좋을까요">그 밖의 업무</button>
+          <button type="button" data-kind="문의" data-ph="궁금한 것을 편하게 적어 주세요">그냥 문의</button>
+        </div>
+        <form id="chatForm" novalidate>
+          <label class="sr" for="chatText">매니저에게 보낼 내용</label>
+          <input id="chatText" placeholder="예) 이번 주 신메뉴 배너 만들어 주세요" autocomplete="off">
+          <button class="btn h-btn-blue" type="submit">보내기</button>
+        </form>
+      </section>
+
+      <div class="d-side">
+        <section class="d-reqs">
+          <h3>요청 정리</h3>
+          <p id="reqEmpty">채팅으로 보낸 요청이 여기에 정리돼요.</p>
+          <ul id="reqList"></ul>
+        </section>
+        <section class="d-kakao">
+          <h3>카카오톡이 편하다면</h3>
+          <p>매니저신동 공식 채널로 요청하셔도 똑같이 정리해 드려요. 사진 보내기는 카톡이 편해요.</p>
+          <a class="btn btn-kakao" href="http://pf.kakao.com/_HQErG/chat" target="_blank" rel="noopener"><svg><use href="#i-talk"/></svg>카카오톡으로 요청하기</a>
+        </section>
+      </div>
+    </div>
+
+    </section>
+
+    <!-- 업무 보고: 리포트 한 장 -->
+    <section class="tab" data-tab="rp" aria-label="업무 보고" hidden>
+    <p class="d-lead" id="rpNone" hidden>아직 첫 순위 조회 전이에요. 담당 매니저가 검색어를 정하면 매주 월요일에 자동으로 조회하고, 여기에 업무 보고가 만들어져요.</p>
+    <div id="rpBox">
+    <div class="d-row" id="report-sec" style="scroll-margin-top:110px">
+      <h2 class="d-title">업무 보고</h2>
+      <div class="month">
+        <button id="prev" aria-label="이전 달"><svg><use href="#i-left"/></svg></button>
+        <b id="mLabel" aria-live="polite">2026년 11월</b>
+        <button id="next" aria-label="다음 달"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <article class="rp" id="rp" aria-labelledby="rpTitle">
+      <header class="rp-head">
+        <div>
+          <p class="rp-brand"><span class="logo-mark" aria-hidden="true"></span>매니저신동</p>
+          <h3 id="rpTitle">온담 한우 11월 업무 보고</h3>
+        </div>
+        <dl>
+          <div><dt>요금제</dt><dd>베이직</dd></div>
+          <div><dt>보고일</dt><dd id="rpDate">11월 28일</dd></div>
+          <div><dt>작성</dt><dd>자동 집계</dd></div>
+        </dl>
+      </header>
+
+      <section class="rp-sum" aria-label="이번 달 요약 숫자" id="rpSum"></section>
+
+      <section class="rp-memo">
+        <h4>이번 달 요약</h4>
+        <ul id="rpMemo"></ul>
+      </section>
+
+      <section>
+        <h4>네이버 플레이스 순위</h4>
+        <table class="rp-table rp-rank">
+          <thead><tr><th scope="col">검색어</th><th scope="col">이번 달 순위</th><th scope="col">지난달보다</th></tr></thead>
+          <tbody id="rpRank"></tbody>
+        </table>
+        <p class="rp-note" id="rpRankNote"></p>
+      </section>
+
+      <section>
+        <h4>네이버 플레이스 리뷰</h4>
+        <div class="rp-stats two" id="rpPlace"></div>
+      </section>
+
+      <div class="rp-two">
+        <section>
+          <h4>당근 현황</h4>
+          <div class="rp-stats" id="rpKarrot"></div>
+        </section>
+        <section>
+          <h4>인스타그램 현황</h4>
+          <div class="rp-stats" id="rpInsta"></div>
+        </section>
+      </div>
+
+      <section>
+        <h4>이번 달 작업</h4>
+        <div class="rp-stats" id="rpWork"></div>
+      </section>
+
+      <section>
+        <h4>다음 달 계획</h4>
+        <p class="rp-note" style="margin-top:6px">원하는 항목은 신청하기를 눌러 주세요. 매니저에게 바로 전달돼요.</p>
+        <ol class="rp-next" id="rpNext"></ol>
+      </section>
+
+      <footer class="rp-foot">
+        <span>매주 자동으로 수집해 매달 말일에 발행해요. 카톡으로도 보내드려요.</span>
+        <button class="btn btn-line" type="button" id="rpPrint">인쇄 · PDF 저장</button>
+      </footer>
+    </article>
+
+    </div>
+    </section>
+
+    <!-- 내 정보: 가게 정보, 결제, 계정 -->
+    <section class="tab" data-tab="my" aria-labelledby="tabMy" hidden>
+    <h2 class="d-title" id="tabMy">내 정보</h2>
+    <section class="card">
+      <div class="card-head"><h2>가게 정보</h2><button class="btn btn-line my-edit" type="button" id="myEdit" hidden>고치기</button></div>
+      <form class="my-form" id="myForm" hidden novalidate>
+        <label>가게 이름<input name="shopName" autocomplete="organization" required></label>
+        <label>업종<select name="kind"><option>음식점·술집</option><option>카페·베이커리</option><option>미용·뷰티</option><option>병원·약국</option><option>학원·교육</option><option>숙박·펜션</option><option>도·소매</option><option>기타</option></select></label>
+        <label>대표자 이름<input name="name" autocomplete="name"></label>
+        <label>휴대폰 번호<input name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+        <label>가게 주소<input name="address" autocomplete="street-address"></label>
+        <label>네이버 플레이스 주소<input name="place" inputmode="url" placeholder="https://naver.me/..."></label>
+        <label>인스타그램<input name="insta" placeholder="@아이디 또는 주소"></label>
+        <label>당근 비즈프로필 주소<input name="karrot" inputmode="url" placeholder="https://www.daangn.com/..."></label>
+        <label class="my-check"><input type="checkbox" name="notifySms"> 답글과 결과물이 오면 문자로 알려 주세요</label>
+        <p class="g-msg" id="myMsg" role="alert"></p>
+        <div class="my-btns"><button class="btn h-btn-blue" type="submit">저장하기</button><button class="btn btn-line" type="button" id="myCancel">그만두기</button></div>
+      </form>
+      <ul class="rows" id="myRows">
+        <li><span class="t">가게 이름</span><span class="d">온담 한우</span></li>
+        <li><span class="t">업종</span><span class="d">음식점·술집</span></li>
+        <li><span class="t">대표자</span><span class="d">홍길동 · 010-0000-0000</span></li>
+        <li><span class="t">가게 주소</span><span class="d">경기도 의정부시 의정부동</span></li>
+        <li><span class="t">네이버 플레이스</span><span class="d">연결됨</span></li>
+        <li><span class="t">인스타그램</span><span class="d">@ondam_hanwoo</span></li>
+        <li><span class="t">당근</span><span class="d">연결됨</span></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>결제</h2><span>매월 정기결제</span></div>
+      <ul class="rows" id="payRows">
+        <li><span class="t">베이직</span><span class="d">월 99,000원 · 다음 결제 12월 3일</span></li>
+      </ul>
+      <p class="pay-note" id="payNote" role="status" hidden></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn btn-line" href="partnership.html" style="min-height:52px">요금제 바꾸기</a>
+        <a class="btn btn-line" href="https://marketing-shindong.com" target="_blank" rel="noopener" style="min-height:52px">결제 내역 보기</a>
+        <button class="btn btn-line" type="button" id="cancelBtn" style="min-height:52px" hidden>요금제 해지 신청</button>
+      </div>
+      <p class="d-lead" id="cancelMsg" role="alert" style="margin-top:12px" hidden></p>
+      <form class="pay-claim" id="claimForm" hidden novalidate>
+        <label for="claimNo">결제했는데 아직 반영되지 않았나요? 주문번호를 넣어 주세요.</label>
+        <div><input id="claimNo" placeholder="예) 20261126-0000012" autocomplete="off"><button class="btn h-btn-blue" type="submit">확인</button></div>
+        <p class="g-msg" id="claimMsg" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>계정</h2><span>카카오로 로그인 중</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-line" type="button" data-logout style="min-height:52px">로그아웃</button>
+        <button class="btn btn-line" type="button" id="leave" style="min-height:52px">회원 탈퇴</button>
+      </div>
+      <p class="d-lead" id="leaveMsg" role="alert" style="margin-top:12px" hidden>결제 중인 요금제가 있어요. 요금제를 먼저 해지한 뒤에 탈퇴할 수 있어요.</p>
+    </section>
+
+    <!-- 추가 서비스 목록은 나중에 만듭니다. 그때까지 화면에서 숨겨 둡니다. -->
+    <div hidden>
+    <div class="d-recs" id="recs"></div>
+    <section class="card" id="orders" hidden>
+      <div class="card-head"><h2>신청한 항목</h2><span>매니저가 확인하고 결제 안내를 카톡으로 보내드려요</span></div>
+      <ul class="rows" id="orderList"></ul>
+    </section>
+    </div>
+    </section>
+
+    <nav class="tabbar" id="tabbar" aria-label="내 업체 메뉴">
+      <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>홈</a>
+      <a href="#chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>업무 요청</a>
+      <a href="#rp"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg>업무 보고</a>
+      <a href="#my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>내 정보</a>
+    </nav>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  /* 시안용 예시 데이터입니다.
+     실제로는 관리자(ERP)에서 담당 매니저가 고객별로 등록한 현황, 월간 보고, 추천 항목을 읽어옵니다. */
+
+  /* 매니저 추천 마케팅: 매니저가 고객마다 고르고, 추천 이유를 직접 씁니다.
+     price가 없는 항목은 가격이 정해지면 채우세요. pay는 MARKETING신동 상품 주소입니다. */
+  const RECS = [
+    { id:'standard', name:'스탠다드로 올리기', price:'월 199,000원',
+      why:'체험단 후기가 쌓였어요. 이제 지역 맘카페 홍보와 블로그 배포로 동네에 더 널리 알릴 때예요.',
+      gets:'맘카페 홍보 연 24건 · 블로그 배포 연 200건 · 맞춤 컨텐츠 디자인 월 10장' },
+    { id:'shorts', name:'숏폼 영상', price:'',
+      why:'연말 단체 손님을 잡으려면 단체석과 숯불 굽는 장면을 영상으로 보여 주는 게 가장 빨라요.',
+      gets:'기획, 촬영, 편집 · 인스타그램 릴스와 유튜브 쇼츠' },
+    { id:'ads', name:'인스타그램 광고', price:'',
+      why:'의정부 반경 5km 직장인에게 송년회 예약 광고를 내보내면 12월 예약을 채울 수 있어요.',
+      gets:'광고 만들기와 운영 · 매달 결과 보고' },
+    { id:'top', name:'블로그 최상단 노출', price:'프리미엄 월 399,000원에 포함',
+      why:'‘의정부 한우’ 검색에서 가게가 더 위에 보이게 하고 싶다면 추천해요.',
+      gets:'블로그 최상단 노출 · 플레이스 노출 관리 · 맞춤 컨텐츠 디자인 무제한' },
+  ];
+  const orders = [];
+  const drawRecs = () => {
+    $('recs').innerHTML = RECS.map(r => {
+      const done = orders.includes(r.id);
+      return `<article class="d-rec">
+        <h3>${r.name}</h3>
+        <p class="d-why"><b>매니저 추천 이유</b>${r.why}</p>
+        <p class="d-gets">${r.gets}</p>
+        <div class="d-rec-foot">
+          <span class="d-price">${r.price || '가격은 매니저가 안내해 드려요'}</span>
+          <button class="btn ${done ? 'h-btn-grey' : 'h-btn-blue'}" data-rec="${r.id}" ${done ? 'disabled' : ''}>${done ? '신청됨' : '신청하기'}</button>
+        </div>
+      </article>`;
+    }).join('');
+    $('orders').hidden = !orders.length;
+    $('orderList').innerHTML = orders.map(id => `<li><span class="t">${RECS.find(r => r.id === id).name}<span class="status wait">매니저 확인 중</span></span><span class="d">방금 신청</span></li>`).join('');
+  };
+  $('recs').addEventListener('click', e => {
+    const b = e.target.closest('[data-rec]'); if (!b) return;
+    // 시안: 실제로는 신청을 저장하고, 매니저 확인 후 MARKETING신동 결제 링크를 카톡으로 보냅니다.
+    orders.push(b.dataset.rec); drawRecs();
+    $('orders').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* 월간 업무 보고 (리포트)
+     기록은 assets/report-auto.js 의 SD_REPORTS(시안용 예시), 요약과 계획은 SD_AUTO 규칙이 만듭니다.
+     사람이 써 넣는 값은 없습니다. */
+  let MONTHS = window.SD_REPORTS, shopName = "온담 한우"; const AUTO = window.SD_AUTO;
+  let cur = MONTHS.length - 1;
+  const applied = new Set();          // 신청한 다음 달 계획 (달-번호)
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const num = n => n == null ? '-' : n.toLocaleString('ko-KR');
+  const stat = (name, now, prev, unit = '') => {
+    const box = el('div');
+    box.append(el('p', name), el('b', now == null ? '-' : num(now) + unit));
+    if (now == null) box.append(el('small', '연결 전'));
+    else if (prev != null) {
+      const d = Math.round((now - prev) * 10) / 10;
+      box.append(el('small', d > 0 ? `▲ ${num(d)}` : d < 0 ? `▼ ${num(-d)}` : '변동 없음', d > 0 ? 'up' : d < 0 ? 'down' : ''));
+    } else box.append(el('small', '첫 달'));
+    return box;
+  };
+  const fill = (id, boxes) => { const w = $(id); w.innerHTML = ''; boxes.forEach(b => w.append(b)); };
+  const render = () => {
+    const m = MONTHS[cur], p = MONTHS[cur - 1] || null;
+    $('mLabel').textContent = m.label;
+    $('prev').disabled = cur === 0; $('next').disabled = cur === MONTHS.length - 1;
+    $('rpTitle').textContent = `${shopName} ${m.m}월 업무 보고`;
+    $('rpDate').textContent = m.date;
+
+    const found = m.ranks.filter(r => r[1] != null);
+    const best = found.length ? Math.min(...found.map(r => r[1])) : null;
+    const sum = $('rpSum'); sum.innerHTML = '';
+    [['플레이스 최고 순위', best == null ? '-' : best, '위'], ['당근 단골', num(m.karrot.fans), '명'], ['인스타그램 팔로워', num(m.insta.followers), '명']].forEach(([a, n, u]) => {
+      const box = el('div'); const b = el('b', String(n)); b.append(el('small', u)); box.append(el('p', a), b); sum.append(box);
+    });
+
+    const memo = $('rpMemo'); memo.innerHTML = '';
+    AUTO.summary(m, p).forEach(t => memo.append(el('li', t)));
+
+    const rk = $('rpRank'); rk.innerHTML = '';
+    m.ranks.forEach(([kw, now]) => {
+      const tr = el('tr'); const th = el('th', kw); th.scope = 'row';
+      const prev = p ? AUTO.rankOf(p, kw) : undefined;
+      let txt = '첫 조회', cls = 'same';
+      if (p && prev !== undefined) {
+        if (now == null && prev == null) txt = '변동 없음';
+        else if (now != null && prev == null) { txt = '새로 진입'; cls = 'up'; }
+        else if (now == null) { txt = '100위 밖으로'; cls = 'down'; }
+        else { const d = prev - now; txt = d > 0 ? `▲ ${d}계단` : d < 0 ? `▼ ${-d}계단` : '변동 없음'; cls = d > 0 ? 'up' : d < 0 ? 'down' : 'same'; }
+      }
+      tr.append(th, el('td', now == null ? '100위 밖' : `${now}위`, 'rk'), el('td', txt, cls));
+      rk.append(tr);
+    });
+    $('rpRankNote').textContent = `${m.checked} 조회 · ${m.base} 기준 · 매주 월요일 자동 조회`;
+
+    fill('rpPlace', [stat('방문자 리뷰', m.place.visitor, p && p.place.visitor, '건'), stat('블로그 리뷰', m.place.blog, p && p.place.blog, '건')]);
+    fill('rpKarrot', [stat('단골', m.karrot.fans, p && p.karrot.fans), stat('후기', m.karrot.reviews, p && p.karrot.reviews), stat('별점', m.karrot.star, p && p.karrot.star)]);
+    fill('rpInsta', [stat('게시물', m.insta.posts, p && p.insta.posts), stat('팔로워', m.insta.followers, p && p.insta.followers), stat('팔로잉', m.insta.following, p && p.insta.following)]);
+    fill('rpWork', [stat('맞춤 컨텐츠 디자인', m.images, null, '장'), stat('체험단 후기', m.blogNew, null, '건'), stat('처리한 요청', m.requests, null, '건')]);
+    $('rpWork').querySelectorAll('small').forEach(sm => sm.remove());
+
+    const ol = $('rpNext'); ol.innerHTML = '';
+    AUTO.plans(m, p).forEach((t, i) => {
+      const li = el('li'); const key = `${m.m}-${i}`;
+      const btn = el('button', applied.has(key) ? '신청됨' : '신청하기', 'btn ' + (applied.has(key) ? 'h-btn-grey' : 'h-btn-blue'));
+      btn.type = 'button'; btn.disabled = applied.has(key); btn.dataset.plan = key; btn.dataset.text = t;
+      li.append(el('span', t), btn); ol.append(li);
+    });
+  };
+  $('prev').addEventListener('click', () => { cur--; render(); });
+  $('next').addEventListener('click', () => { cur++; render(); });
+  $('rpPrint').addEventListener('click', () => window.print());
+
+  /* 다음 달 계획 → 신청하기: 채팅 메시지로 보내고 '요청 정리'에 쌓습니다 */
+  $('rpNext').addEventListener('click', e => {
+    const b = e.target.closest('[data-plan]'); if (!b || b.disabled) return;
+    applied.add(b.dataset.plan);
+    sendRequest('다음 달 계획', b.dataset.text);
+    render();
+    location.hash = '#chat';
+  });
+
+  /* 매니저와 채팅 (시안)
+     실제로는 서버에 저장하고 매니저 화면에 실시간으로 전달합니다.
+     카카오톡 채널로 들어온 요청은 매니저가 관리자 화면에서 같은 '요청 정리'에 등록합니다. */
+  const log = $('chatLog');
+  const say = (who, text, note, file) => {
+    const p = document.createElement('p');
+    p.className = 'd-msg ' + who;
+    p.textContent = text;
+    if (file) { const a = document.createElement('a'); a.className = 'd-file'; a.href = '/api/files/' + encodeURIComponent(file.id); a.target = '_blank'; a.rel = 'noopener';
+      if (file.type.startsWith('image/')) { const im = document.createElement('img'); im.src = a.href; im.alt = file.name; im.loading = 'lazy'; a.append(im); }
+      const s = document.createElement('span'); s.textContent = file.name + ' 받기'; a.append(s); p.append(a); }
+    if (note) { const sm = document.createElement('small'); sm.textContent = note; p.appendChild(sm); }
+    log.appendChild(p); log.scrollTop = log.scrollHeight;
+  };
+  say('them', '사장님, 안녕하세요. 필요한 일을 편하게 말씀해 주세요.', '전담 매니저');
+  say('me', '연말 단체석 배너 하나 만들어 주세요.');
+  say('them', '네, 단체석 사진으로 만들어서 내일까지 보내드릴게요.', '전담 매니저');
+
+  const reqs = [{ kind:'맞춤 컨텐츠 디자인', text:'연말 단체석 배너 하나 만들어 주세요.', when:'11월 20일', st:'완료', ok:true }];
+  const drawReqs = () => {
+    $('reqEmpty').hidden = reqs.length > 0;
+    const ul = $('reqList'); ul.innerHTML = '';
+    reqs.forEach(r => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="d-chip ' + (r.ok ? 'ok' : 'run') + '"></span><b></b><p></p><small></small>';
+      li.children[0].textContent = r.st; li.children[1].textContent = r.kind;
+      li.children[2].textContent = r.text; li.children[3].textContent = r.when;
+      ul.appendChild(li);
+    });
+  };
+  drawReqs();
+
+  /* 요청 한 건 보내기: 채팅에 남기고 '요청 정리'에 접수로 올립니다 (계획 신청도 같은 길로 들어옵니다) */
+  let live = false;   // 서버에 연결되면 true: 요청을 실제로 저장합니다
+  const post = (kindName, text) => live && fetch('/api/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kindName, text }) }).catch(() => {});
+  function sendRequest(kindName, text) {
+    post(kindName, text);
+    say('me', kindName === '다음 달 계획' ? `[다음 달 계획 신청] ${text}` : text);
+    reqs.unshift({ kind: kindName, text, when:'방금', st:'접수', ok:false });
+    drawReqs();
+    setTimeout(() => say('them', `${kindName} 요청을 접수했어요. 매니저가 확인하고 답해 드릴게요.`, '자동 안내'), 500);
+  }
+
+  let kind = '맞춤 컨텐츠 디자인';
+  document.querySelector('.d-chat-kinds').addEventListener('click', e => {
+    const b = e.target.closest('[data-kind]'); if (!b) return;
+    kind = b.dataset.kind;
+    document.querySelectorAll('.d-chat-kinds button').forEach(x => x.classList.toggle('on', x === b));
+    $('chatText').placeholder = b.dataset.ph;
+    $('chatText').focus();
+  });
+  $('chatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = $('chatText'), text = t.value.trim();
+    if (!text) { t.focus(); return; }
+    t.value = '';
+    if (kind === '문의') {
+      post('문의', text); say('me', text);
+      setTimeout(() => say('them', '문의를 받았어요. 매니저가 확인하고 답해 드릴게요.', '자동 안내'), 500);
+      return;
+    }
+    sendRequest(kind, text);
+  });
+
+  let unread = 0;
+  const badge = () => { const a = document.querySelector('#tabbar a[href="#chat"]'); let b = a.querySelector('.tab-n'); if (!unread) { if (b) b.remove(); return; } if (!b) { b = document.createElement('i'); b.className = 'tab-n'; a.append(b); } b.textContent = unread; b.setAttribute('aria-label', `읽지 않은 답글 ${unread}건`); };
+  const seen = () => { if (!live || !unread) return; unread = 0; badge(); fetch('/api/requests/seen', { method: 'POST' }).catch(() => {}); };
+
+  /* 쪽 넘기기: 주소 끝의 #home #chat #rp #my 에 따라 한 쪽만 보여 줍니다 */
+  const TABS = ['home', 'chat', 'rp', 'my'];
+  const tab = () => {
+    const h = location.hash.slice(1), now = TABS.includes(h) ? h : 'home';
+    document.querySelectorAll('.tab').forEach(t => { t.hidden = t.dataset.tab !== now; });
+    document.querySelectorAll('#tabbar a, #mainNav a').forEach(a => { const on = a.getAttribute('href') === '#' + now; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    document.body.dataset.tab = now;
+    scrollTo(0, 0);
+    if (h === 'products') $('products').scrollIntoView();
+    if (now === 'chat') { log.scrollTop = log.scrollHeight; seen(); }
+  };
+  addEventListener('hashchange', tab);
+  /* 탈퇴: 한 번 더 눌러야 실제로 탈퇴합니다. 결제 중이면 서버가 막고 이유를 알려 줍니다 */
+  let leaveArmed = false;
+  $('leave').addEventListener('click', async () => {
+    if (!live) { $('leaveMsg').hidden = false; return; }
+    if (!leaveArmed) { leaveArmed = true; $('leave').textContent = '정말 탈퇴할게요'; $('leaveMsg').hidden = false; $('leaveMsg').textContent = '탈퇴하면 가게 정보와 요청 기록을 다시 볼 수 없어요. 맞으면 한 번 더 눌러 주세요.'; return; }
+    const r = await fetch('/api/me', { method: 'DELETE' }); const j = await r.json().catch(() => ({}));
+    if (!r.ok) { leaveArmed = false; $('leave').textContent = '회원 탈퇴'; $('leaveMsg').textContent = j.error || '탈퇴하지 못했어요. 잠시 뒤 다시 해 주세요.'; return; }
+    if (window.SD_setLogin) window.SD_setLogin(false); location.href = 'index.html';
+  });
+  /* 해지 신청: 한 번 더 눌러야 접수됩니다 */
+  /* 1년 패키지는 약관 제8조대로 이용한 달을 월 정상 요금으로 계산하고 위약금 10%를 뺀 금액을 돌려 드립니다 */
+  let cancelArmed = false, cancelTerm = 'month';
+  $('cancelBtn').addEventListener('click', async () => {
+    const year = cancelTerm === 'year';
+    if (!cancelArmed) { cancelArmed = true; $('cancelBtn').textContent = '정말 해지 신청할게요'; $('cancelMsg').hidden = false; $('cancelMsg').textContent = year ? '1년 패키지를 쓰는 중에 해지하면, 이용한 달은 월 정상 요금으로 계산하고 위약금 10%를 뺀 금액을 돌려 드려요 (이용약관 제8조). 맞으면 한 번 더 눌러 주세요.' : '해지를 신청하면 다음 달 정기결제부터 결제되지 않아요. 맞으면 한 번 더 눌러 주세요.'; return; }
+    const r = await fetch('/api/requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: '해지 신청', text: year ? '1년 패키지 해지를 신청합니다.' : '요금제 해지를 신청합니다.' }) });
+    $('cancelMsg').textContent = r.ok ? (year ? '해지 신청을 받았어요. 담당 매니저가 돌려 드릴 금액을 계산해 안내해 드려요.' : '해지 신청을 받았어요. 담당 매니저가 확인하고 다음 달 정기결제부터 멈춰 드려요.') : '신청하지 못했어요. 업무 요청 채팅으로 알려 주세요.';
+    if (r.ok) $('cancelBtn').hidden = true;
+  });
+  /* 주문번호로 결제 확인 */
+  $('claimForm').addEventListener('submit', async e => {
+    e.preventDefault(); const no = $('claimNo').value.trim(); if (!no) { $('claimNo').focus(); return; }
+    $('claimMsg').textContent = '확인하고 있어요';
+    const r = await fetch('/api/pay/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: no }) }); const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('claimMsg').textContent = j.error || '확인하지 못했어요.'; return; }
+    location.reload();
+  });
+
+  /* 내 상품: 브랜드 블로그·스레드. 진행 단계 4칸과 이번 달 발행 수 자리 (발행 기록 연결 전에는 '-') */
+  const STEP = ['applied', 'paid', 'setup', 'running'], STEP_NAME = ['신청', '결제 확인', '준비', '운영 중'];
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const drawProds = list => {
+    const by = Object.fromEntries((list || []).map(a => [a.addon, a]));
+    const one = (key, title, empty) => {
+      const a = by[key];
+      if (!a) return `<div class="my-prod is-empty"><div><h3>${title}</h3><p>${empty}</p></div><a class="btn btn-line" href="blog.html${key === 'threads' ? '#blT3' : '#price'}">${title} 알아보기</a></div>`;
+      const ended = a.stage === 'ended' || a.status === 'expired', at = ended ? STEP.length : STEP.indexOf(a.stage);
+      const chip = ended ? '<span class="d-chip run">끝남</span>' : a.stage === 'running' ? '<span class="d-chip ok">운영 중</span>' : `<span class="d-chip run">${esc(a.stageName)}</span>`;
+      const sub = [a.tierName && key === 'blog' ? a.tierName : null, a.posts ? `월 ${a.posts}편${key === 'threads' ? ' 이상' : ''}` : null, a.termName, a.month ? `월 ${a.month.toLocaleString('ko-KR')}원 (부가세 별도)` : null].filter(Boolean).join(' · ');
+      const next = a.stage === 'applied' ? (a.pay ? `<a href="${esc(a.pay)}" style="font-weight:800;color:var(--blue);text-decoration:underline">결제하러 가기</a>` : '담당 매니저가 결제 안내를 카카오톡으로 보내 드려요.') : a.nextDue && !ended ? `${new Date(a.nextDue).getMonth() + 1}월 ${new Date(a.nextDue).getDate()}일까지 이용` : '';
+      return `<div class="my-prod"><div class="my-prod-head"><h3>${title}</h3>${chip}</div><p class="my-prod-sub">${esc(sub)}</p>
+        <ol class="my-steps" aria-label="진행 단계">${STEP_NAME.map((n, i) => `<li class="${i < at || (i === at && a.stage === 'running') ? 'is-done' : i === at ? 'is-now' : ''}"${i === at ? ' aria-current="step"' : ''}>${n}</li>`).join('')}</ol>
+        <p class="my-prod-slot"><span>이번 달 ${key === 'threads' ? '게시' : '발행'}</span><b>${a.published ?? '-'}<small> / ${a.posts || '-'}편</small></b></p>
+        ${next ? `<p class="my-prod-sub">${next}</p>` : ''}</div>`;
+    };
+    $('myProds').innerHTML = one('blog', '브랜드 블로그', '업체 이름으로 된 블로그에 1,500자 이상 글을 한 달 8·16·20편 대신 써 드려요.') + one('threads', '스레드 운영', by.blog && by.blog.stage !== 'ended' ? '하루 한 편, 한 달 20편 이상. 브랜드 블로그 고객은 월 150,000원이에요 (부가세 별도).' : '하루 한 편, 한 달 20편 이상 스레드에 올려 드려요.');
+  };
+  /* 시안 예시: 브랜드 블로그 B형 3개월, 운영 중 */
+  drawProds([{ addon: 'blog', tierName: 'B형', posts: 16, termName: '3개월', month: 400000, stage: 'running', stageName: '운영 중', status: 'active', published: 7, nextDue: Date.parse('2027-02-28') }]);
+
+  /* 서버가 있으면 예시 대신 내 가게 정보, 내 요청을 보여 줍니다 */
+  const PLAN = { basic: '베이직 · 월 99,000원', standard: '스탠다드 · 월 199,000원', premium: '프리미엄 · 월 399,000원' };
+  window.SD_me.then(async m => {
+    if (!m) return;
+    if (!m.user) { location.replace('join.html#login'); return; }
+    if (!m.user.joined) { location.replace('join.html?step=2'); return; }
+    live = true; const u = m.user, d = t => { const x = new Date(t); return `${x.getMonth() + 1}월 ${x.getDate()}일`; };
+    $('hShop').textContent = u.shopName;
+    drawProds(m.addons || []);
+    $('hBadges').innerHTML = m.pay.status === 'active' ? `<span>${PLAN[m.pay.plan]}${m.pay.term === 'year' ? ' (1년 패키지)' : ''}</span><span>다음 결제 ${d(m.pay.nextDue)}</span>` : '<span>아직 요금제를 고르지 않으셨어요</span><a href="partnership.html" style="font-weight:800;color:var(--blue)">요금제 고르기</a>';
+    /* 결제 상태 */
+    const pay = m.pay, days = pay.nextDue ? Math.ceil((pay.nextDue - Date.now()) / 86400000) : null;
+    const payLi = (t, v) => `<li><span class="t">${t}</span><span class="d">${v}</span></li>`;
+    $('payRows').innerHTML = pay.status === 'active'
+      ? payLi(PLAN[pay.plan].split(' · ')[0] + (pay.term === 'year' ? ' 1년 패키지' : ' 월 구독'), pay.term === 'year' ? `${d(pay.nextDue)}까지 이용` : `다음 결제 ${d(pay.nextDue)}`) + (pay.cancelRequestedAt ? payLi('해지', `${d(pay.cancelRequestedAt)}에 신청함`) : '')
+      : payLi('요금제', pay.status === 'expired' ? '이용 기간이 끝났어요' : '아직 결제한 요금제가 없어요');
+    $('cancelBtn').hidden = !(pay.status === 'active' && !pay.cancelRequestedAt); cancelTerm = pay.term;
+    $('claimForm').hidden = false;   // 요금제를 쓰는 중에도 브랜드 블로그·스레드 주문번호를 넣을 수 있게
+    /* 만료 안내: 1년 패키지가 30일 안에 끝나거나, 이미 끝난 경우 */
+    const again = pay.plan && window.SD_payUrl ? ` <a href="${window.SD_payUrl(pay.plan, pay.term)}" style="font-weight:800;color:var(--blue);text-decoration:underline">다시 결제하기</a>` : ' <a href="partnership.html" style="font-weight:800;color:var(--blue);text-decoration:underline">요금제 보기</a>';
+    if (pay.status === 'active' && pay.term === 'year' && days != null && days <= 30) { $('payNote').hidden = false; $('payNote').innerHTML = `1년 패키지가 ${days}일 뒤(${d(pay.nextDue)})에 끝나요.` + again; }
+    else if (pay.status === 'expired') { $('payNote').hidden = false; $('payNote').innerHTML = '이용 기간이 끝났어요. 계속 이용하시려면 다시 결제해 주세요.' + again; }
+    if (!$('payNote').hidden) $('hBadges').insertAdjacentHTML('beforeend', `<a href="#my" style="font-weight:800;color:#C2410C">${pay.status === 'expired' ? '이용 기간 끝남' : '곧 만료'}</a>`);
+
+    /* 가게 정보 보기와 고치기 */
+    const drawMy = u => {
+      const rows = [['가게 이름', u.shopName], ['업종', u.kind], ['대표자', [u.name, u.phone].filter(Boolean).join(' · ')], ['가게 주소', u.address], ['네이버 플레이스', u.place], ['인스타그램', u.insta], ['당근', u.karrot], ['문자 알림', u.notifySms ? '받기' : '받지 않기']];
+      const ul = $('myRows'); ul.innerHTML = '';
+      rows.forEach(([t, v]) => { const li = document.createElement('li'); li.innerHTML = '<span class="t"></span><span class="d"></span>'; li.children[0].textContent = t; li.children[1].textContent = v || '아직 없어요'; ul.append(li); });
+    };
+    drawMy(u);
+    const form = $('myForm'), editing = on => { form.hidden = !on; $('myRows').hidden = on; $('myEdit').hidden = on; $('myMsg').textContent = ''; };
+    $('myEdit').hidden = false;
+    $('myEdit').addEventListener('click', () => {
+      for (const el of form.elements) if (el.name) { if (el.type === 'checkbox') el.checked = !!u[el.name]; else el.value = u[el.name] || (el.tagName === 'SELECT' ? el.options[0].value : ''); }
+      if (u.kind && ![...form.kind.options].some(o => o.value === u.kind)) form.kind.add(new Option(u.kind, u.kind, true, true));
+      editing(true); form.shopName.focus();
+    });
+    $('myCancel').addEventListener('click', () => editing(false));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.shopName.value.trim()) { $('myMsg').textContent = '가게 이름을 적어 주세요.'; form.shopName.focus(); return; }
+      const body = {}; for (const el of form.elements) if (el.name) body[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+      $('myMsg').textContent = '저장하고 있어요';
+      const r = await fetch('/api/me', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({}));
+      if (!r.ok) { $('myMsg').textContent = j.error || '저장하지 못했어요. 잠시 뒤 다시 해 주세요.'; return; }
+      Object.assign(u, j.user); drawMy(u); $('hShop').textContent = u.shopName; editing(false);
+    });
+    const r = await fetch('/api/requests').then(x => x.json()).catch(() => ({ items: [] }));
+    log.innerHTML = ''; reqs.length = 0;
+    say('them', '사장님, 안녕하세요. 필요한 일을 편하게 말씀해 주세요.', '담당 매니저');
+    r.items.forEach(it => { say(it.from === 'me' ? 'me' : 'them', it.text, it.from === 'me' ? null : '담당 매니저', it.file); if (it.from === 'me' && it.state) reqs.unshift({ kind: it.kind, text: it.text, when: d(it.at), st: it.state, ok: it.state === '완료' }); });
+    drawReqs();
+    /* 읽지 않은 답글 수를 아래 메뉴에 표시. 업무 요청 쪽을 열면 읽은 것으로 바꿉니다 */
+    unread = r.unread || 0; badge(); if (document.body.dataset.tab === 'chat') seen();
+
+    /* 업무 보고와 홈의 현황: 예시 숫자를 지우고 실제 기록으로 바꿉니다. 아직 수집하지 않는 값은 '연결 전'으로 둡니다. */
+    shopName = u.shopName;
+    const rep = await fetch('/api/report').then(x => x.json()).catch(() => ({ weeks: [], work: {} }));
+    const done = rep.weeks.filter(w => w.ranks.length), byMonth = {};
+    done.forEach(w => { byMonth[w.week.slice(0, 7)] = w; });            // 그 달의 마지막 주 기록
+    const NONE = { fans: null, reviews: null, star: null, posts: null, followers: null, following: null };
+    MONTHS = Object.entries(byMonth).map(([k, w]) => { const [y, mo] = k.split('-').map(Number), wd = new Date(w.week), wk = rep.work[k] || {};
+      return { m: mo, label: `${y}년 ${mo}월`, date: w.doneAt ? d(w.doneAt) : d(wd), checked: `${wd.getMonth() + 1}월 ${wd.getDate()}일 주`, base: w.base || '가게 위치',
+        images: wk.design ?? 0, requests: wk.done ?? 0, blogNew: null, ranks: w.ranks.map(x => [x.kw, x.rank]), place: { visitor: w.place ? w.place.visitor : null, blog: w.place ? w.place.blog : null }, karrot: w.karrot ? { ...NONE, ...w.karrot } : NONE, insta: NONE }; });
+    $('rpNone').hidden = MONTHS.length > 0; $('rpBox').hidden = !MONTHS.length;
+    if (MONTHS.length) { cur = MONTHS.length - 1; render(); }
+    const last = done.at(-1), found = last ? last.ranks.filter(x => x.rank != null) : [], best = found.sort((a, b) => a.rank - b.rank)[0];
+    const wk = rep.work[rep.month] || { requests: 0, done: 0 };
+    const card = (chip, cls, title, big, unit, note) => `<div><span class="d-chip ${cls}">${chip}</span><h3>${title}</h3><b>${big}<small>${unit}</small></b><p>${note}</p></div>`;
+    const sh = rep.sheets || {}, kr = last && last.karrot;
+    $('dStatus').innerHTML =
+      card(sh.limit === undefined ? '요금제 선택 전' : '이번 달', sh.limit === undefined ? 'run' : 'ok', '맞춤 컨텐츠 디자인', sh.used || 0, sh.limit === undefined ? '장' : sh.limit === null ? '장 · 무제한' : `/ ${sh.limit}장`, sh.limit ? `남은 장수 ${Math.max(0, sh.limit - (sh.used || 0))}장` : '완성한 장수') +
+      card(wk.requests - wk.done > 0 ? '진행 중' : '이번 달', wk.requests - wk.done > 0 ? 'run' : 'ok', '업무 요청', wk.requests, '건', `완료 ${wk.done}건`) +
+      card(last ? '관리 중' : '조회 전', last ? 'ok' : 'run', '네이버 플레이스', best ? best.rank : '-', best ? '위' : '', best ? `‘${best.kw}’ 검색 순위` : last ? '위 100곳 안에 아직 없어요' : '매주 월요일에 조회해요') +
+      card(kr ? '관리 중' : '연결 전', kr ? 'ok' : 'run', '당근', kr ? num(kr.fans) : '-', kr ? '명 단골' : '', kr ? `후기 ${num(kr.reviews)}건${kr.star ? ` · 별점 ${kr.star}` : ''}` : u.karrot ? '첫 조회 뒤에 보여요' : '당근 주소를 알려 주세요') +
+      card('연결 전', 'run', '인스타그램', '-', '', '곧 연결돼요');
+  });
+
+  const show = () => { if (window.SD_setLogin) window.SD_setLogin(true); $('login').hidden = true; $('report').hidden = false; drawRecs(); render(); tab(); };
+  document.querySelectorAll('[data-login]').forEach(b => b.addEventListener('click', show));
+  if (new URLSearchParams(location.search).has('demo') || (window.SD_isLogin && window.SD_isLogin())) show();
+})();
+</script>
+</body>
+</html>

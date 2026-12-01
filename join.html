@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>로그인·회원가입 | 매니저신동</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/pages.css?v=20">
+<link rel="stylesheet" href="assets/home.css?v=70">
+<link rel="stylesheet" href="assets/gate.css?v=4">
+</head>
+<!-- 로그인과 회원가입 (기획: docs/로그인_기획.md)
+     - join.html#login  로그인 화면
+     - join.html        회원가입 1단계부터
+     - ?next=plan-basic 처럼 붙이면 끝난 뒤 그곳으로 갑니다 (plan-basic|plan-standard|plan-premium|check|blog)
+     시안이라 카카오 연결과 문자 발송은 실제로 하지 않고, 적은 내용도 저장하지 않습니다. -->
+<body data-page="join" data-chrome="app" class="h g">
+
+<header class="g-top">
+  <a class="co" href="index.html"><span class="logo-mark" aria-hidden="true"></span>매니저신동</a>
+  <nav aria-label="이동"><a href="index.html">처음 화면</a></nav>
+</header>
+
+<main class="g-form">
+  <span class="g-flag">시안 화면 · 저장되지 않아요</span>
+
+  <!-- ===== 로그인 ===== -->
+  <section id="vLogin" hidden aria-labelledby="loginTitle">
+    <h1 id="loginTitle">다시 오셨네요</h1>
+    <p class="g-lead">버튼 하나로 로그인해요. 비밀번호는 없어요.</p>
+
+    <button class="btn btn-kakao g-big" type="button" id="kakaoLogin"><svg><use href="#i-talk"/></svg>카카오로 로그인</button>
+    <label class="g-agree g-keep"><input type="checkbox" id="keep" checked><span>이 기기에서 계속 로그인해 두기</span></label>
+
+    <p class="g-foot2">처음이신가요? <a href="join.html" data-go="join">회원가입</a></p>
+    <p class="g-foot2 is-dim">로그인이 안 되면 <a href="http://pf.kakao.com/_HQErG/chat" target="_blank" rel="noopener">카카오톡으로 물어보세요</a></p>
+  </section>
+
+  <!-- ===== 회원가입 ===== -->
+  <section id="vJoin" hidden aria-labelledby="joinTitle">
+    <div class="g-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="g-step-no" id="stepNo">1 / 3</p>
+
+    <!-- 1단계: 본인 확인 -->
+    <div data-step="1">
+      <h1 id="joinTitle">카카오로<br>바로 시작해요</h1>
+      <p class="g-lead">이름과 휴대폰 번호는 카카오에서 가져와요. 따로 적지 않아도 돼요.</p>
+      <button class="btn btn-kakao g-big" type="button" id="kakaoJoin"><svg><use href="#i-talk"/></svg>카카오로 시작하기</button>
+      <p class="g-note">가입은 무료예요. 결제는 요금제를 고를 때 해요.</p>
+      <p class="g-foot2">이미 가입하셨나요? <a href="join.html#login" data-go="login">로그인</a></p>
+    </div>
+
+    <!-- 2단계: 가게 정보 -->
+    <form data-step="2" hidden novalidate>
+      <h1><span id="hiName">사장님</span>,<br>어떤 가게인가요?</h1>
+      <p class="g-lead">가게 이름과 업종만 알려 주세요.</p>
+      <label class="f"><span>가게 이름</span><input id="sName" autocomplete="organization" placeholder="예: 온담 한우"></label>
+      <div id="sMore" hidden>
+        <label class="f"><span>대표자 이름</span><input id="sOwner" autocomplete="name"></label>
+        <label class="f"><span>연락처</span><input id="sTel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+      </div>
+      <label class="f"><span>가게 주소</span><input id="sAddr" autocomplete="street-address" placeholder="예: 경기도 의정부시 의정부동 582"></label>
+      <fieldset>
+        <legend>업종</legend>
+        <div class="g-kinds" id="kinds">
+          <button type="button" aria-pressed="false">음식점·술집</button>
+          <button type="button" aria-pressed="false">카페·베이커리</button>
+          <button type="button" aria-pressed="false">미용·뷰티</button>
+          <button type="button" aria-pressed="false">병원·약국</button>
+          <button type="button" aria-pressed="false">학원·교육</button>
+          <button type="button" aria-pressed="false">숙박·펜션</button>
+          <button type="button" aria-pressed="false">도·소매</button>
+          <button type="button" aria-pressed="false">기타</button>
+        </div>
+      </fieldset>
+      <details class="g-opt">
+        <summary>플레이스·인스타그램·당근 주소도 지금 넣을게요 <small>나중에 매니저와 같이 넣어도 돼요</small></summary>
+        <label class="f"><span>네이버 플레이스 주소</span><input id="sPlace" inputmode="url" placeholder="naver.me/…"></label>
+        <label class="f"><span>인스타그램 아이디</span><input id="sInsta" placeholder="@ondam_hanwoo"></label>
+        <label class="f"><span>당근 가게 주소</span><input id="sKarrot" inputmode="url" placeholder="daangn.com/…"></label>
+      </details>
+      <p class="g-msg" id="sMsg" role="alert"></p>
+      <button class="btn h-btn-blue g-big" type="submit">다음</button>
+      <button class="g-back" type="button" data-back>이전으로</button>
+    </form>
+
+    <!-- 3단계: 약관 -->
+    <form data-step="3" hidden novalidate>
+      <h1>마지막이에요.<br>약관에 동의해 주세요</h1>
+      <label class="g-all"><input type="checkbox" id="aAll"><span>모두 동의할게요</span></label>
+      <div class="g-terms">
+        <label class="g-agree"><input type="checkbox" class="aReq"><span>[필수] 이용약관 <a href="terms.html" target="_blank" rel="noopener">보기</a></span></label>
+        <label class="g-agree"><input type="checkbox" class="aReq"><span>[필수] 개인정보 수집·이용 <a href="privacy.html" target="_blank" rel="noopener">보기</a></span></label>
+        <label class="g-agree"><input type="checkbox" id="aAd"><span>[선택] 혜택과 소식 알림 받기</span></label>
+      </div>
+      <p class="g-msg" id="aMsg" role="alert"></p>
+      <button class="btn h-btn-blue g-big" type="submit">가입 완료</button>
+      <button class="g-back" type="button" data-back>이전으로</button>
+    </form>
+  </section>
+</main>
+
+<script src="assets/site.js?v=33"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  /* 끝난 뒤 갈 곳: 하려던 일이 있으면 그곳으로 */
+  const NEXT = { 'plan-basic': 'partnership.html#plan-basic', 'plan-standard': 'partnership.html#plan-standard', 'plan-premium': 'partnership.html#plan-premium', check: 'ai-solution.html', blog: 'blog.html#price' };
+  const next = NEXT[q.get('next')] || null;
+  /* 서버가 있는지: 있으면 카카오 로그인과 저장을 실제로 합니다 */
+  let server = false, me = null;
+  const kakao = () => { location.href = '/api/auth/kakao' + (q.get('next') ? '?next=' + encodeURIComponent(q.get('next')) : ''); };
+  const done = kind => {
+    if (window.SD_setLogin) window.SD_setLogin(true);
+    /* 가입: 하려던 일 → 없으면 요금제 고르기. 로그인: 하려던 일 → 없으면 내 업체 (시안에서는 결제한 회원으로 봅니다) */
+    location.href = next || (kind === 'join' ? 'partnership.html' : 'portal.html');
+  };
+
+  /* ----- 화면 전환 ----- */
+  let step = 1;
+  const paint = () => {
+    const login = location.hash === '#login';
+    $('vLogin').hidden = !login; $('vJoin').hidden = login;
+    document.title = (login ? '로그인' : '회원가입') + ' | 매니저신동';
+    document.querySelectorAll('[data-step]').forEach(el => { el.hidden = Number(el.dataset.step) !== step; });
+    document.querySelectorAll('.g-steps i').forEach((i, n) => i.classList.toggle('is-on', n < step));
+    $('stepNo').textContent = `${step} / 3`;
+    scrollTo(0, 0);
+  };
+  const go = n => { step = n; paint(); const h = document.querySelector(`[data-step="${n}"] h1`); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+  addEventListener('hashchange', paint);
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.dataset.go === 'login' ? location.pathname + location.search + '#login' : location.pathname + location.search); step = 1; paint(); }));
+  document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(step - 1)));
+
+  /* ----- 로그인 ----- */
+  $('kakaoLogin').addEventListener('click', () => server ? kakao() : done('login'));
+  const say = (id, t, el) => { $(id).textContent = t; if (el) el.focus(); };
+
+  /* ----- 회원가입 ----- */
+  /* 1단계: 실제로는 카카오에서 이름과 번호를 받아 옵니다. 시안에서는 예시 이름을 씁니다. */
+  $('kakaoJoin').addEventListener('click', () => { if (server) return kakao(); $('hiName').textContent = '홍길동 사장님'; go(2); });
+  let kind = '';
+  $('kinds').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    kind = b.textContent;
+    $('kinds').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  document.querySelector('[data-step="2"]').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!$('sName').value.trim()) return say('sMsg', '가게 이름을 적어 주세요.', $('sName'));
+    if (!$('sAddr').value.trim()) return say('sMsg', '가게 주소를 적어 주세요.', $('sAddr'));
+    if (!kind) return say('sMsg', '업종을 하나 골라 주세요.', $('kinds').querySelector('button'));
+    say('sMsg', ''); go(3);
+  });
+  const req = [...document.querySelectorAll('.aReq')], all = [...req, $('aAd')];
+  $('aAll').addEventListener('change', () => { all.forEach(c => { c.checked = $('aAll').checked; }); $('aMsg').textContent = ''; });
+  all.forEach(c => c.addEventListener('change', () => { $('aAll').checked = all.every(x => x.checked); if (req.every(x => x.checked)) $('aMsg').textContent = ''; }));
+  document.querySelector('[data-step="3"]').addEventListener('submit', e => {
+    e.preventDefault();
+    const miss = req.find(c => !c.checked);
+    if (miss) return say('aMsg', '필수 약관에 동의해 주세요.', miss);
+    if (!server) return done('join');
+    fetch('/api/me', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ shopName: $('sName').value, kind, place: $('sPlace').value, insta: $('sInsta').value, karrot: $('sKarrot').value, name: $('sOwner').value, phone: $('sTel').value, address: $('sAddr').value, agree: true, agreeAd: $('aAd').checked }) })
+      .then(async r => { const j = await r.json(); if (!r.ok) return say('aMsg', j.error); done('join'); }).catch(() => say('aMsg', '저장하지 못했어요. 다시 눌러 주세요.'));
+  });
+
+  paint();
+  /* 카카오 로그인이 실패해 돌아온 경우 */
+  if (q.get('loginError')) { const p = document.createElement('p'); p.className = 'g-msg'; p.setAttribute('role', 'alert'); p.style.display = 'block'; p.textContent = `카카오 로그인이 끝나지 않았어요. 아래 버튼을 다시 눌러 주세요. (사유: ${q.get('loginError')})`; $('kakaoLogin').before(p); history.replaceState(null, '', location.pathname + '#login'); }
+  /* 카카오에서 돌아오면 2단계부터 이어서 합니다. 카카오가 이름·연락처를 주지 않았으면 여기서 받습니다. */
+  window.SD_me.then(m => {
+    server = !!m; me = m && m.user;
+    if (server) document.querySelector('.g-flag').remove();
+    if (!me) return;
+    if (me.joined) { location.replace(next || 'portal.html'); return; }
+    $('hiName').textContent = (me.name || '사장') + (me.name ? ' 사장님' : '님');
+    $('sOwner').value = me.name; $('sTel').value = me.phone; $('sMore').hidden = !!(me.name && me.phone);
+    history.replaceState(null, '', location.pathname + location.search); go(2);
+  });
+})();
+</script>
+</body>
+</html>

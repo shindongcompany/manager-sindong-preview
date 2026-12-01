@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="매니저신동을 운영하는 신동컴퍼니가 실제로 진행한 영상, 블로그, 플레이스, 광고 사례를 업종별로 볼 수 있습니다.">
+<title>진행 사례 | 매니저신동</title>
+<link rel="canonical" href="https://manager.shindongweb.com/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="매니저신동">
+<meta property="og:title" content="진행 사례 | 매니저신동">
+<meta property="og:description" content="매니저신동을 운영하는 신동컴퍼니가 실제로 진행한 영상, 블로그, 플레이스, 광고 사례를 업종별로 볼 수 있습니다.">
+<meta property="og:url" content="https://manager.shindongweb.com/portfolio.html">
+<meta property="og:image" content="https://manager.shindongweb.com/images/og-share.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20">
+<link rel="stylesheet" href="assets/pages.css?v=20">
+<link rel="stylesheet" href="assets/home.css?v=70">
+</head>
+<body data-page="portfolio" class="h">
+<script src="assets/site.js?v=33"></script>
+<script src="assets/cases.js?v=2"></script>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>사장님 가게의 진짜 결과</h1>
+      <p class="sec-lead">직접 만든 영상과 실제 검색 화면, 광고 결과예요. 눌러서 자세히 보세요.</p>
+      <div class="jump" role="group" aria-label="종류별로 보기" id="filters">
+        <button class="pill" data-f="all" aria-pressed="true">전체</button>
+        <button class="pill" data-f="video" aria-pressed="false">숏폼 영상</button>
+        <button class="pill" data-f="blog" aria-pressed="false">블로그</button>
+        <button class="pill" data-f="place" aria-pressed="false">플레이스</button>
+        <button class="pill" data-f="ad" aria-pressed="false">광고</button>
+      </div>
+      <p class="sec-lead" id="count" aria-live="polite" style="margin-top:20px;font-size:16px"></p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:clamp(80px,10vw,140px)">
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="scr-center h-final" style="padding:clamp(88px,10vw,140px) 0 clamp(120px,12vw,160px)" aria-labelledby="finalTitle">
+    <div class="wrap">
+      <p class="h-final-brand"><span class="logo-mark" aria-hidden="true"></span>매니저신동</p>
+      <h2 class="h-title" id="finalTitle">우리 가게도<br>이렇게 될 수 있을까요?</h2>
+      <div class="h-btns">
+        <a class="btn h-btn-blue" href="partnership.html">요금제 보기</a>
+        <a class="btn h-btn-grey" href="ai-solution.html">무료 가게 진단</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <div class="modal-in" id="mIn">
+    <button class="modal-close" id="mClose" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    <div class="modal-media" id="mMedia"></div>
+    <div class="modal-body">
+      <small id="mWhere"></small>
+      <h2 id="mTitle"></h2>
+      <div id="mExtra"></div>
+      <p class="modal-note" id="mNote"></p>
+      <div class="modal-cta">
+        <a class="btn h-btn-blue" href="#consult" data-consult>우리 가게도 상담하기</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const CASES = window.SD_CASES, KIND = window.SD_KIND;
+  const grid = document.getElementById('grid');
+  grid.innerHTML = CASES.map(c => window.SD_card(c)).join('');
+
+  const pills = [...document.querySelectorAll('#filters .pill')];
+  const bizPills = [...document.querySelectorAll('#bizFilters .pill')];
+  const BIZ = { food: ['외식', '식품'], build: ['분양', '시공'] };
+  const bizOf = c => Object.keys(BIZ).find(k => BIZ[k].includes(c.biz)) || 'etc';
+  const state = { f: 'all', b: 'all' };
+  const apply = f => {
+    if (f) state.f = f;
+    pills.forEach(p => p.setAttribute('aria-pressed', p.dataset.f === state.f));
+    bizPills.forEach(p => p.setAttribute('aria-pressed', p.dataset.b === state.b));
+    let n = 0;
+    grid.querySelectorAll('.post').forEach(p => {
+      const c = CASES.find(x => x.id === p.dataset.id);
+      const show = (state.f === 'all' || c.k === state.f) && (state.b === 'all' || bizOf(c) === state.b);
+      p.hidden = !show; if (show) n++;
+    });
+    document.getElementById('count').textContent = n ? `${n}건` : '이 조건에 맞는 사례가 아직 없어요. 다른 조건을 눌러 보세요.';
+  };
+  bizPills.forEach(p => p.addEventListener('click', () => { state.b = p.dataset.b; apply(); }));
+  apply();
+  pills.forEach(p => p.addEventListener('click', () => {
+    apply(p.dataset.f);
+    history.replaceState(null, '', p.dataset.f === 'all' ? location.pathname : '?f=' + p.dataset.f);
+  }));
+  const start = new URLSearchParams(location.search).get('f');
+  if (start && KIND[start]) apply(start);
+
+  const $ = id => document.getElementById(id);
+  const modal = $('modal');
+  const open = c => {
+    const video = c.k === 'video';
+    $('mIn').classList.toggle('is-video', video);
+    $('mMedia').innerHTML = video
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${c.yt}?autoplay=1&rel=0&playsinline=1" title="${c.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : `<img src="${c.img}" alt="${c.title} 화면">`;
+    $('mWhere').textContent = `${KIND[c.k]} | ${c.who}`;
+    $('mTitle').textContent = video ? c.who : c.title;
+    $('mExtra').innerHTML = video
+      ? '<p>신동컴퍼니가 기획하고 촬영, 편집한 숏폼 영상입니다.</p>'
+      : c.r ? `<div class="modal-result">${c.r.map(([a, v]) => `<div><span>${a}</span><b>${v}</b></div>`).join('')}</div>`
+      : `<div class="modal-kw">${c.kw.map(k => `<span><svg><use href="#i-search"/></svg>${k}</span>`).join('')}</div>`;
+    $('mNote').textContent = c.note || '';
+    modal.querySelector('[data-consult]').dataset.consult = `사례 보고 문의: ${video ? c.who : c.title}`;
+    modal.showModal();
+    history.replaceState(null, '', location.search + '#' + c.id);
+  };
+  const close = () => { modal.close(); };
+  modal.addEventListener('close', () => {
+    if (modal.open) return;
+    $('mMedia').innerHTML = '';
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.post'); if (!b) return;
+    open(CASES.find(c => c.id === b.dataset.id));
+  });
+  $('mClose').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+
+  const fromHash = CASES.find(c => '#' + c.id === location.hash);
+  if (fromHash) open(fromHash);
+})();
+</script>
+</body>
+</html>
